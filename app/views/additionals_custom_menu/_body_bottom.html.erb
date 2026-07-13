@@ -1,0 +1,31 @@
+<% if User.current.logged? && AdditionalsCustomMenu.setting?(:account_dropdown) %>
+<script>
+$(function() {
+  var userLink = $('#loggedas a.user').first();
+  if (userLink.length === 0 || $('#loggedas ul.menu-children').length > 0) return;
+
+  var children = $('<ul class="menu-children"></ul>');
+
+  children.append($('<li></li>').append(
+    $('<a></a>').attr('href', '<%= j my_page_path %>').text('<%= j l(:label_my_page) %>')));
+
+  // Move the stock account-menu entries (My account, Sign out) into the
+  // dropdown so they keep their markup (the Sign out link is a POST).
+  // NB: 6.1 renders the account menu <ul> without a class.
+  var myAccount = $('#account ul a.my-account').closest('li');
+  if (myAccount.length) children.append(myAccount);
+
+  <% if User.current.admin? %>
+  children.append($('<li></li>').append(
+    $('<a></a>').attr('href', '<%= j url_for(controller: 'admin', action: 'index') %>').text('<%= j l(:label_administration) %>')));
+  <% end %>
+
+  var logout = $('#account ul a.logout').closest('li');
+  if (logout.length) children.append(logout);
+
+  userLink.addClass('top-submenu')
+          .wrap('<ul class="acm-account-menu"><li></li></ul>');
+  userLink.after(children);
+});
+</script>
+<% end %>

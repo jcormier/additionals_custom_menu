@@ -1,0 +1,7 @@
+en:
+  label_acm_menu_entry: "Menu entry"
+  label_acm_account_dropdown: "Show account dropdown"
+  text_acm_settings_info: "Custom links shown in the top menu (left of Help). An entry is shown when name, URL and at least one role are set."
+  text_acm_title_info: "Optional tooltip"
+  text_acm_roles_info: "Non member: any logged-in user. Anonymous: users without any project role."
+  text_acm_account_dropdown_info: "Group My page, My account, Administration and Sign out in a hover dropdown under the logged-in user's name."

@@ -1,0 +1,63 @@
+/* Account dropdown under the logged-in user's name (#loggedas).
+   Self-contained copy of the additionals.css .menu-children hover-dropdown
+   look, scoped to #loggedas so we don't depend on additionals keeping its
+   orphaned top-menu CSS. */
+
+#loggedas ul.acm-account-menu {
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+  vertical-align: baseline;
+}
+
+#loggedas ul.acm-account-menu > li {
+  display: inline-block;
+  list-style: none;
+  position: relative;
+}
+
+/* bridge the hover gap between the link and the dropdown */
+#loggedas a.top-submenu {
+  padding-bottom: 10px;
+}
+
+#loggedas li:hover ul.menu-children,
+#loggedas li ul.menu-children.visible {
+  display: block;
+}
+
+#loggedas ul.menu-children {
+  display: none;
+  position: absolute;
+  top: 20px;
+  right: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 140px;
+  white-space: nowrap;
+  z-index: 45;
+  background-color: #fff;
+  box-shadow: 2px 2px 14px rgba(0, 0, 0, 0.5);
+  font-size: 12px;
+  text-align: left;
+}
+
+#loggedas .menu-children li {
+  display: block;
+  list-style: none;
+  width: 100%;
+}
+
+#loggedas .menu-children li a {
+  display: block;
+  color: #333;
+  padding: 5px 10px;
+  background-color: #fff;
+  font-weight: normal;
+  margin-right: 0;
+}
+
+#loggedas .menu-children li a:hover {
+  color: #fff;
+  background-color: #628db6;
+}

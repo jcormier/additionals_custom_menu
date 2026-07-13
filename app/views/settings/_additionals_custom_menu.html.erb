@@ -1,0 +1,37 @@
+<p class="info"><%= l :text_acm_settings_info %></p>
+
+<% AdditionalsCustomMenu::MAX_ITEMS.times do |i| %>
+<fieldset class="box">
+  <legend><b><%= l :label_acm_menu_entry %> #<%= i + 1 %></b></legend>
+  <p>
+    <label><%= l :field_name %></label>
+    <%= text_field_tag "settings[custom_menu#{i}_name]", @settings["custom_menu#{i}_name"], size: 40 %>
+  </p>
+  <p>
+    <label><%= l :field_url %></label>
+    <%= text_field_tag "settings[custom_menu#{i}_url]", @settings["custom_menu#{i}_url"], size: 80 %>
+  </p>
+  <p>
+    <label><%= l :field_title %></label>
+    <%= text_field_tag "settings[custom_menu#{i}_title]", @settings["custom_menu#{i}_title"], size: 80 %>
+    <em class="info"><%= l :text_acm_title_info %></em>
+  </p>
+  <p>
+    <label><%= l :label_role_plural %></label>
+    <%= select_tag "settings[custom_menu#{i}_roles]",
+                   options_for_select(Role.sorted.map { |r| [r.name, r.id.to_s] },
+                                      Array(@settings["custom_menu#{i}_roles"]).map(&:to_s)),
+                   multiple: true, size: 8 %>
+    <em class="info"><%= l :text_acm_roles_info %></em>
+  </p>
+</fieldset>
+<% end %>
+
+<p>
+  <label>
+    <%= hidden_field_tag 'settings[account_dropdown]', '0', id: nil %>
+    <%= check_box_tag 'settings[account_dropdown]', '1', AdditionalsCustomMenu.setting?(:account_dropdown) %>
+    <%= l :label_acm_account_dropdown %>
+  </label>
+  <em class="info"><%= l :text_acm_account_dropdown_info %></em>
+</p>
